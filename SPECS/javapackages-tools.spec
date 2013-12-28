@@ -1,6 +1,6 @@
 Name:           javapackages-tools
 Version:        3.4.1
-Release:        1%{?dist}
+Release:        5%{?dist}
 
 Summary:        Macros and scripts for Java packaging support
 
@@ -8,6 +8,8 @@ License:        BSD
 URL:            https://fedorahosted.org/javapackages/
 Source0:        https://fedorahosted.org/released/javapackages/javapackages-%{version}.tar.xz
 
+# rhbz 1038553
+Patch1:         0001-Support-absolute-symlinks-in-SCLs-in-mvn_file-rhbz-1.patch
 
 BuildArch:      noarch
 
@@ -22,7 +24,7 @@ Requires:       coreutils
 Requires:       libxslt
 Requires:       lua
 Requires:       python
-Requires:       python-javapackages
+Requires:       python-javapackages = %{version}-%{release}
 
 Provides:       jpackage-utils = %{version}-%{release}
 Obsoletes:      jpackage-utils < %{version}-%{release}
@@ -82,6 +84,9 @@ packaging in Linux distributions
 %setup -q -n javapackages-%{version}
 
 sed -i '/fedora-review/d' install
+sed -i 's:\(inst_exec target/mvn-local\).*:\1 ${javadir}-utils:' install
+
+%patch1 -p1
 
 %build
 %configure
@@ -123,6 +128,20 @@ rm -rf %{buildroot}/%{_datadir}/fedora-review/
 
 
 %changelog
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.4.1-5
+- Mass rebuild 2013-12-27
+
+* Mon Dec 16 2013 Stanislav Ochotnicky <sochotnicky@redhat.com> - 3.4.1-4
+- Support absolute symlinks in SCLs in mvn_file
+- Resolves: rhbz#1038553
+
+* Thu Dec 12 2013 Stanislav Ochotnicky <sochotnicky@redhat.com> - 3.4.1-3
+- Move mvn-local out of bindir
+- Resolves: rhbz#1015422
+
+* Thu Nov 14 2013 Mikolaj Izdebski <mizdebsk@redhat.com> - 3.4.1-2
+- Add versioned requires on python-javapackages
+
 * Wed Nov 06 2013 Stanislav Ochotnicky <sochotnicky@redhat.com> - 3.4.1-1
 - Rebase to bugfix release 3.4.1
 - Related: rhbz#1015158
