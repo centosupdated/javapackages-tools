@@ -14,7 +14,7 @@
 
 Name:           javapackages-tools
 Version:        6.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Macros and scripts for Java packaging support
 License:        BSD
 URL:            https://github.com/fedora-java/javapackages
@@ -220,6 +220,10 @@ install -p -m 644 %{SOURCE3} %{buildroot}%{_sysconfdir}/java/javapackages-config
 %license LICENSE
 
 %changelog
+* Wed Jan 25 2023 Marián Konček <mkoncek@redhat.com> - 6.0.0-4
+- Add generated Requires on multiple versions of java-headless
+- Related: rhbz#2164437
+
 * Tue Nov 02 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 6.0.0-3
 - Implement OpenJDK 11 and 17 toolchains
 
