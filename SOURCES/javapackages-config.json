@@ -2,7 +2,7 @@
     "maven.req": {
         "always_generate": [
             "javapackages-filesystem",
-            "(java-headless or java-11-headless)"
+            "(java-headless or java-17-headless or java-11-headless or java-1.8.0-headless)"
         ],
         "java_requires": {
             "skip": true
